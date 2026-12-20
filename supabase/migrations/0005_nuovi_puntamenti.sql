@@ -15,7 +15,6 @@ update ipamonitor.siti set url = 'https://ipamedia-gymin.github.io/GymIN/'
 insert into ipamonitor.siti (app_id, nome, url)
 select v.* from (values
   ('beachin', 'Produzione (VM Oracle)', 'https://158-178-144-127.sslip.io/'),
-  ('gymin',   'Cloudflare Pages',       'https://gymin.pages.dev/'),
   ('nestin',  'NestIN (gestionale)',    'https://nestin.ipamedia.it/'),
   ('nestin',  'NestApp (famiglie)',     'https://nestapp.ipamedia.it/')
 ) v(app_id, nome, url)
