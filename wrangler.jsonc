@@ -1,0 +1,13 @@
+// Cloudflare Workers (sito statico) per IPA Monitor.
+// Nel pannello Cloudflare (Workers & Pages > Create > Import a repository):
+//   Build command:  npm run build
+//   Deploy command: npx wrangler deploy   (default)
+{
+  "name": "ipa-monitor",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}
