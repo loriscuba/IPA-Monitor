@@ -14,7 +14,7 @@ update ipamonitor.siti set url = 'https://ipamedia-gymin.github.io/GymIN/'
   where app_id = 'gymin' and url = 'https://loriscuba.github.io/GymIN/';
 insert into ipamonitor.siti (app_id, nome, url)
 select v.* from (values
-  ('beachin', 'Produzione (VM Oracle)', 'https://158-178-144-127.sslip.io/'),
+  ('gymin',   'Dominio',                'https://gymin.ipamedia.it/'),
   ('nestin',  'NestIN (gestionale)',    'https://nestin.ipamedia.it/'),
   ('nestin',  'NestApp (famiglie)',     'https://nestapp.ipamedia.it/')
 ) v(app_id, nome, url)
@@ -33,3 +33,8 @@ select v.* from (values
   ('nestin', 'Hosting e deploy', 'Workflow Migrazioni',  'https://github.com/IpaMedia-NestIN/NestIN/actions/workflows/migrate-db.yml', 30)
 ) v(app_id, gruppo, nome, url, ordine)
 where not exists (select 1 from ipamonitor.link l where l.url = v.url);
+
+-- La VM Oracle di BeachIn non esiste più.
+delete from ipamonitor.siti where url = 'https://158-178-144-127.sslip.io/';
+delete from ipamonitor.link where app_id = 'beachin'
+  and url in ('https://158-178-144-127.sslip.io', 'https://api-141-148-241-169.sslip.io', 'https://cloud.oracle.com/compute/instances');
